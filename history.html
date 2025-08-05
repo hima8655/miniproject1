@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather History</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Weather History</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="history.html">History</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Your Search History</h2>
+    <ul id="historyList"></ul>
+</main>
+
+<script src="auth.js"></script>
+<script>
+    const historyList = document.getElementById('historyList');
+    const history = JSON.parse(localStorage.getItem('weatherHistory')) || [];
+    history.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.city} - ${item.temperature}°C - ${item.condition}`;
+        historyList.appendChild(li);
+    });
+</script>
+</body>
+</html>
